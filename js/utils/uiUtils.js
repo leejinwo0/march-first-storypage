@@ -178,7 +178,8 @@ export function getInitialConsonant(word) {
 /* =======================================================
    5. 이미지 주소 처리 (섹션 2·5 공용)
    - 상대경로 → 스마트서울맵 https 절대경로
-   - http 외부 이미지 → weserv 프록시 (HTTPS 혼합 콘텐츠 차단 회피)
+   - 스마트서울맵 http 주소 → https 전환
+   - 외부 이미지 프록시(weserv) 미사용 (폐쇄망 대응, 로드 실패 이미지는 섹션별 error 이벤트로 숨김 처리)
 ======================================================= */
 function toAbsoluteUrl(url) {
     const value = String(url || "").trim();
@@ -191,9 +192,7 @@ function toAbsoluteUrl(url) {
 }
 
 export function toSafeImageUrl(url) {
-    const abs = toAbsoluteUrl(url);
-
-    return abs.startsWith("http://") ? "https://images.weserv.nl/?url=" + encodeURIComponent(abs) : abs;
+    return toAbsoluteUrl(url);
 }
 
 /* =======================================================
