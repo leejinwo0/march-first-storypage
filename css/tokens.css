@@ -34,8 +34,8 @@
     --accent-glow: rgba(var(--red-rgb), 0.55);
     --focus-ring: var(--gold-light);
     /* ---------- 6. 서체 ---------- */
-    /* 네이버 지도와 동일 순서: Apple SD Gothic Neo(맥·iOS) → Noto Sans KR(웹폰트, index.html) → 맑은 고딕(윈도우) → 돋움 / 제목(serif) · 영문(display) 변수도 동일 서체 연결 */
-    --font-sans: "Apple SD Gothic Neo", "Apple SD Gothic", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", Dotum, 돋움, sans-serif;
+    /* 네이버 지도와 동일 순서: Apple SD Gothic Neo(맥·iOS) → Noto Sans KR(로컬 웹폰트 lib/noto-sans-kr, 가변 글꼴 이름 Noto Sans KR Variable) → 맑은 고딕(윈도우) → 돋움 / 제목(serif) · 영문(display) 변수도 동일 서체 연결 */
+    --font-sans: "Apple SD Gothic Neo", "Apple SD Gothic", "Noto Sans KR Variable", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", "Dotum", "돋움", sans-serif;
     --font-serif: var(--font-sans);
     --font-display: var(--font-sans);
     /* 글자 크기 */

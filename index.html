@@ -14,10 +14,8 @@
     <!-- 파비콘: 빈 data URI 지정 (브라우저 기본 favicon.ico 자동 요청 및 404 오류 차단, 아이콘 미표시) -->
     <link rel="icon" href="data:," />
 
-    <!-- 웹폰트: Noto Sans KR (네이버 지도와 동일 서체 순서, 맥·iOS는 Apple SD Gothic Neo 우선) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200..900&display=swap" />
+    <!-- 웹폰트: Noto Sans KR 가변 글꼴 로컬 파일 (fontsource 5.3.1, 유니코드 범위 분할 woff2, 폐쇄망 대응 Google Fonts 미사용) -->
+    <link rel="stylesheet" href="lib/noto-sans-kr/index.css" />
 
     <!-- 지도 라이브러리: Leaflet 1.9.4 로컬 파일 (스마트서울맵 OpenAPI · 오픈스트리트맵 공용, 폐쇄망 대응 CDN 미사용) -->
     <link rel="stylesheet" href="lib/leaflet/leaflet.css" />
