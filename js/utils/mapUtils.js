@@ -20,12 +20,12 @@ const HISTORICAL_KEYS = ["gyeongseong", "modernKorea"];
 /* =======================================================
    1. 스마트서울맵 OpenAPI V5 스크립트 로드
    - CSS + 메인 스크립트 → 좌표계 스크립트(5179) 순차 로드
-   - 메인 스크립트 로드 실패(서버 500 등) 시 좌표계 스크립트 필요 라이브러리(proj4 · Proj4Leaflet) CDN 직접 로드 후 계속 진행
+   - 메인 스크립트 로드 실패(서버 500 등) 시 좌표계 스크립트 필요 라이브러리(proj4 · Proj4Leaflet) 로컬 파일(lib/proj4) 직접 로드 후 계속 진행
    - 로드 완료 후 전역 getCrsEx(), L.TileLayer.DAWULGIS_EX 사용 가능
 ======================================================= */
-// 메인 스크립트 대체 라이브러리: 좌표계 스크립트의 L.Proj.CRS(EPSG:5179) 사용 조건
-const PROJ4_URL = "https://unpkg.com/proj4@2.11.0/dist/proj4.js";
-const PROJ4LEAFLET_URL = "https://unpkg.com/proj4leaflet@1.0.2/src/proj4leaflet.js";
+// 메인 스크립트 대체 라이브러리: 좌표계 스크립트의 L.Proj.CRS(EPSG:5179) 사용 조건, 폐쇄망 대응 로컬 파일 (script src → index.html 기준 상대경로)
+const PROJ4_URL = "lib/proj4/proj4.js"; // proj4 2.11.0
+const PROJ4LEAFLET_URL = "lib/proj4/proj4leaflet.js"; // Proj4Leaflet 1.0.2
 
 // 스크립트 1개 로드 (label: 오류 문구용 이름, 주소의 API 키 콘솔 노출 방지)
 function loadScript(src, label) {
@@ -55,7 +55,7 @@ export async function loadSeoulMapAPI() {
     try {
         await loadScript(`${base}/js/5.0`, "서울맵 V5 메인 스크립트");
     } catch (error) {
-        console.warn(`${error.message}: proj4 · Proj4Leaflet 직접 로드로 대체`);
+        console.warn(`${error.message}: proj4 · Proj4Leaflet 로컬 파일 로드로 대체`);
         if (typeof window.proj4 === "undefined") await loadScript(PROJ4_URL, "proj4");
         if (!L.Proj) await loadScript(PROJ4LEAFLET_URL, "Proj4Leaflet");
     }

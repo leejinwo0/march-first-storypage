@@ -11,26 +11,29 @@
     <meta property="og:title" content="서울 히스토리맵, 1919년 3월 그날의 발자취" />
     <meta property="og:description" content="스마트서울맵으로 되짚는 3·1운동의 현장과 발자취" />
 
+    <!-- 파비콘: 빈 data URI 지정 (브라우저 기본 favicon.ico 자동 요청 및 404 오류 차단, 아이콘 미표시) -->
+    <link rel="icon" href="data:," />
+
     <!-- 웹폰트: Noto Sans KR (네이버 지도와 동일 서체 순서, 맥·iOS는 Apple SD Gothic Neo 우선) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@200..900&display=swap" />
 
-    <!-- 지도 라이브러리: Leaflet 1.9.4 (스마트서울맵 OpenAPI · 오픈스트리트맵 공용) -->
-    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- 지도 라이브러리: Leaflet 1.9.4 로컬 파일 (스마트서울맵 OpenAPI · 오픈스트리트맵 공용, 폐쇄망 대응 CDN 미사용) -->
+    <link rel="stylesheet" href="lib/leaflet/leaflet.css" />
+    <script src="lib/leaflet/leaflet.js"></script>
 
     <!-- 스타일: 토큰 → 기본 → 레이아웃 → 섹션별 (PC·모바일 공용 반응형) -->
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="/css/layout.css" />
-    <link rel="stylesheet" href="/css/sections/s0-hero.css" />
-    <link rel="stylesheet" href="/css/sections/s1-era.css" />
-    <link rel="stylesheet" href="/css/sections/s2-pledge.css" />
-    <link rel="stylesheet" href="/css/sections/s3-routes.css" />
-    <link rel="stylesheet" href="/css/sections/s4-places.css" />
-    <link rel="stylesheet" href="/css/sections/s5-activists.css" />
-    <link rel="stylesheet" href="/css/sections/s6-legacy.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/sections/s0-hero.css" />
+    <link rel="stylesheet" href="css/sections/s1-era.css" />
+    <link rel="stylesheet" href="css/sections/s2-pledge.css" />
+    <link rel="stylesheet" href="css/sections/s3-routes.css" />
+    <link rel="stylesheet" href="css/sections/s4-places.css" />
+    <link rel="stylesheet" href="css/sections/s5-activists.css" />
+    <link rel="stylesheet" href="css/sections/s6-legacy.css" />
 </head>
 
 <body>
@@ -52,7 +55,7 @@
         <section class="sheet hero" id="section-0" data-section="0">
             <!-- 기미독립선언서 전체 배경 (천천히 확대되는 켄 번스 효과) -->
             <div class="hero-bg" aria-hidden="true">
-                <img src="/assets/images/history/march-first-walk/declaration-of-independence.jpg" alt="" decoding="async" />
+                <img src="assets/images/history/march-first-walk/declaration-of-independence.jpg" alt="" decoding="async" />
             </div>
             <div class="hero-copy">
                 <p class="eyebrow eyebrow-dot">서울 히스토리맵, 1919년 3월 그날의 발자취</p>
@@ -352,8 +355,8 @@
     </div>
 
     <!-- API 키(CONFIG) → 진입점 모듈 -->
-    <script src="/services/config.js"></script>
-    <script type="module" src="/js/main.js"></script>
+    <script src="services/config.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 
 </html>
