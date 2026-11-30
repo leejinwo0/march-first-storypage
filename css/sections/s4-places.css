@@ -141,16 +141,16 @@
 
 /* 기본 마커: 중요 지점 · 시위 장소 축소형 */
 .place-pin-hub {
-    background-image: url("/assets/images/markers/places/marker-important-place-zoomout.png");
+    background-image: url("../../assets/images/markers/places/marker-important-place-zoomout.png");
 }
 
 .place-pin-site {
-    background-image: url("/assets/images/markers/places/marker-demonstration-place-zoomout.png");
+    background-image: url("../../assets/images/markers/places/marker-demonstration-place-zoomout.png");
 }
 
 /* 선택 장소 마커: 확대형 (s4-places.js PIN_ICONS active) */
 .place-pin.is-active {
-    background-image: url("/assets/images/markers/places/marker-place-zoomin.png");
+    background-image: url("../../assets/images/markers/places/marker-place-zoomin.png");
 }
 
 .place-pin::after {

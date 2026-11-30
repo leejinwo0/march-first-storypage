@@ -1,7 +1,7 @@
 /* 06 남겨진 유산: 헌법 전문 인용 + 역사적 의의 3종(펼침) */
-// 데이터: /js/data/history-data.js S6_QUOTE, S6_LEGACY, S6_LEGACY_LINK
+// 데이터: js/data/history-data.js S6_QUOTE, S6_LEGACY, S6_LEGACY_LINK
 // 의의 항목: 제목 행 클릭 시 상세 내용 펼침/접힘 (여러 항목 동시 펼침 가능)
-import { S6_QUOTE, S6_LEGACY, S6_LEGACY_LINK } from "/js/data/history-data.js";
+import { S6_QUOTE, S6_LEGACY, S6_LEGACY_LINK } from "../data/history-data.js";
 
 export function initLegacy() {
     const quote = document.getElementById("s6-quote");

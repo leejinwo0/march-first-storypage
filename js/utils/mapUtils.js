@@ -9,7 +9,7 @@
         - "modernKorea": 근세 한국 오만분지일 지형도 (섹션 2·3·5, 기본값)
         - "gyeongseong": 경성대지도 (섹션 4)
 ======================================================= */
-import { MAP_ENDPOINTS, HISTORICAL_MAPS } from "/services/mapService.js";
+import { MAP_ENDPOINTS, HISTORICAL_MAPS } from "../../services/mapService.js";
 
 // 옛지도 전환 버튼 이름 (경성대지도 · 근세 지형도 공통)
 const HISTORICAL_LABEL = "옛지도";

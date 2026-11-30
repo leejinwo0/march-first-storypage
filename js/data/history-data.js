@@ -6,8 +6,8 @@
    - 출처: 서울역사편찬원 『1919년 3월 1일 그날을 걷다』, 한국민족문화대백과사전
 ======================================================= */
 
-// 섹션1 카드 이미지 폴더
-const IMG = "/assets/images/history/march-first-movement";
+// 섹션1 카드 이미지 폴더: index.html 기준 상대경로 (img src 사용)
+const IMG = "assets/images/history/march-first-movement";
 
 /* ---------- 01 시대의 부름: 카드 4종 ---------- */
 // date: 사진 우하단 날짜 / en·place: 제목 아래 영문·장소

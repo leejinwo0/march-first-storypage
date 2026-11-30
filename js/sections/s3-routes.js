@@ -10,9 +10,9 @@
 // 크게 보기(PC): 지도 프레임(정보·재생 패널 포함)을 화면 전체 팝업으로 확대, 닫기 버튼·Esc·배경 클릭으로 복귀, 버튼은 아이콘 + 글자(크게 보기 / 닫기) 표시
 // 지도 프레임 크기 변경 시 현재 경로 다시 맞춤 (모니터·창 크기와 관계없이 같은 화면 구성)
 // 이동경로 기준 지점 10곳: 중요 지점 · 시위 장소 중 콘텐츠 ID 지정 지점을 점 + 장소명 라벨로 상시 표시 (경로 선택과 무관, 장소명 · 좌표는 API 데이터 사용)
-import { fetchTimeTravelData, MAP_ENDPOINTS } from "/services/mapService.js";
-import { createStoryMap } from "/js/utils/mapUtils.js";
-import { setStat } from "/js/utils/uiUtils.js";
+import { fetchTimeTravelData, MAP_ENDPOINTS } from "../../services/mapService.js";
+import { createStoryMap } from "../utils/mapUtils.js";
+import { setStat } from "../utils/uiUtils.js";
 
 // 경로 구성: 구분 key(탭 버튼 data-group 값과 일치) · 표시명 · 테마 콘텐츠 ID(COT_CONTS_ID, 표시 순서) / 목록 순번(RNUM)은 다른 콘텐츠 사용 여부 변경 시 바뀜 → 콘텐츠 ID 기준
 const ROUTE_GROUPS = [

@@ -13,13 +13,13 @@
     display: block;
     width: 100%;
     height: 100%;
-    background: url("/assets/images/markers/peoples/marker-people-blue.png") center bottom / contain no-repeat;
+    background: url("../../assets/images/markers/peoples/marker-people-blue.png") center bottom / contain no-repeat;
     filter: drop-shadow(0 4px 6px rgba(var(--black-rgb), 0.5));
 }
 
 /* 선택 인물 마커: 빨간색 (s5-activists.js makePinIcon active) */
 .person-pin.is-active {
-    background-image: url("/assets/images/markers/peoples/marker-people-red.png");
+    background-image: url("../../assets/images/markers/peoples/marker-people-red.png");
 }
 
 /* ---------- 지도 팝업 닫기 버튼 · 확대 상태 툴팁 ---------- */

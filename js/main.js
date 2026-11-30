@@ -3,17 +3,17 @@
    - PC·모바일 단일 반응형 페이지
    - 1단계: 모달 · 인트로 · 섹션1(OSM 세계지도) · 섹션6 · 내비 즉시 초기화
    - 2단계: 스마트서울맵 API 스크립트 로드 후 지도 섹션(02~05) 초기화
-   - 모듈 경로: 사이트 루트 기준 절대경로
+   - 모듈 경로: 현재 파일 기준 상대경로 (컨텍스트 패스 하위 배포 대응, 루트 절대경로 미사용)
 ======================================================= */
-import { loadSeoulMapAPI } from "/js/utils/mapUtils.js";
-import { initGlobalUI, initGlobalModal } from "/js/utils/uiUtils.js";
-import { initHero } from "/js/sections/s0-hero.js";
-import { initEra } from "/js/sections/s1-era.js";
-import { initPledge } from "/js/sections/s2-pledge.js";
-import { initRoutes } from "/js/sections/s3-routes.js";
-import { initPlaces } from "/js/sections/s4-places.js";
-import { initActivists } from "/js/sections/s5-activists.js";
-import { initLegacy } from "/js/sections/s6-legacy.js";
+import { loadSeoulMapAPI } from "./utils/mapUtils.js";
+import { initGlobalUI, initGlobalModal } from "./utils/uiUtils.js";
+import { initHero } from "./sections/s0-hero.js";
+import { initEra } from "./sections/s1-era.js";
+import { initPledge } from "./sections/s2-pledge.js";
+import { initRoutes } from "./sections/s3-routes.js";
+import { initPlaces } from "./sections/s4-places.js";
+import { initActivists } from "./sections/s5-activists.js";
+import { initLegacy } from "./sections/s6-legacy.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
     // 1단계: 스마트서울맵 API 불필요 영역

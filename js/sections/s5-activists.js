@@ -12,9 +12,9 @@
 // 지도 이동: 줌 변경 시 애니메이션 미사용 (스마트서울맵 타일 다단계 줌 애니메이션 중 검은 화면 발생), 같은 줌 이동만 애니메이션 적용
 // 인물 선택 줌: 선택 인물이 있는 상태면 현재 줌 유지(확대·축소 공통) + 중심만 이동, 선택 인물 없는 상태(전체 보기)면 FOCUS_ZOOM 이상으로 이동
 // 초성 칩: 해당 초성 인물이 없는 칩은 비활성(disabled)
-import { fetchDailyLifeData, MAP_ENDPOINTS } from "/services/mapService.js";
-import { createStoryMap } from "/js/utils/mapUtils.js";
-import { getInitialConsonant, setStat, toSafeImageUrl } from "/js/utils/uiUtils.js";
+import { fetchDailyLifeData, MAP_ENDPOINTS } from "../../services/mapService.js";
+import { createStoryMap } from "../utils/mapUtils.js";
+import { getInitialConsonant, setStat, toSafeImageUrl } from "../utils/uiUtils.js";
 
 // 초성 필터 칩 목록 (쌍자음은 기본 자음으로 통합: uiUtils.js getInitialConsonant)
 const CONSONANTS = ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ", "ㅂ", "ㅅ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];

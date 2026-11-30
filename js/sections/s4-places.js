@@ -13,9 +13,9 @@
 // 모바일(1024px 이하): 팝업에 분류·장소명·더보기만 표시, 더보기 클릭 시 하단 시트로 상세(주소·설명·스마트서울맵) 표시
 // 지도 이동: 줌 변경 시 애니메이션 미사용 (스마트서울맵 타일 다단계 줌 애니메이션 중 검은 화면 발생), 같은 줌 이동만 애니메이션 적용
 // 장소 선택 줌: 선택 장소가 있는 상태면 현재 줌 유지(확대·축소 공통) + 중심만 이동, 선택 장소 없는 상태(전체 보기)면 확대 줌 이상으로 이동
-import { fetchTimeTravelData, MAP_ENDPOINTS } from "/services/mapService.js";
-import { createStoryMap } from "/js/utils/mapUtils.js";
-import { setStat, openSheet } from "/js/utils/uiUtils.js";
+import { fetchTimeTravelData, MAP_ENDPOINTS } from "../../services/mapService.js";
+import { createStoryMap } from "../utils/mapUtils.js";
+import { setStat, openSheet } from "../utils/uiUtils.js";
 
 // 장소 분류: 테마 하위 분류 ID · 표시명 · 마커 클래스 · 상세 API 호출 여부
 const CATEGORY = {

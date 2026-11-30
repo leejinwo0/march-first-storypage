@@ -11,9 +11,9 @@
 // 모바일(560px 이하): 카드 설명 숨김, 선택 마커를 지도 아래쪽(76% 지점)에 배치 + 팝업 축소 (세계지도·스마트서울맵 공통), 보기 컨트롤 축소 표시
 // 모바일 확대·축소 범위: 장소 선택 줌 기준 ±3단계 (선택 해제·다른 장소 선택 시 해제)
 // 모바일 카드 · 마커 · 사진 클릭: 세계지도 이동 없이 확대 모달에 제목 → 위치(장소명·주소) → 상세 지도(서울 1·2번 스마트서울맵 / 3·4번 OSM, 처음 줌 기준 -4단계까지 확대/축소 버튼) → 사진 → 설명 순 표시, 모달 닫힘 시 지도 제거
-import { S1_ERA } from "/js/data/history-data.js";
-import { addMapViewControl, createStoryMap } from "/js/utils/mapUtils.js";
-import { MAP_ENDPOINTS } from "/services/mapService.js";
+import { S1_ERA } from "../data/history-data.js";
+import { addMapViewControl, createStoryMap } from "../utils/mapUtils.js";
+import { MAP_ENDPOINTS } from "../../services/mapService.js";
 
 // 마커·카드 클릭 시 장소 확대 줌
 const FOCUS_ZOOM = 15;

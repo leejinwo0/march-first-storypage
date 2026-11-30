@@ -11,9 +11,9 @@
 // 장소 성격 부제: start_번호별 지정(STEP_SUBTITLES), 상세 카드 사진 위 표시 (PC 카드 · 모바일 하단 시트 공통)
 // 이전/다음 스테퍼(단계 번호·장소명) + 거점 수만큼 단계 버튼 진행 막대 표시 (PC·모바일 공통)
 // 모바일(1024px 이하): 지도 팝업 미표시, 상세 카드 숨김 → 마커 클릭 또는 스테퍼 '더보기' 클릭 시 하단 시트로 상세 카드 표시
-import { fetchTimeTravelData, MAP_ENDPOINTS } from "/services/mapService.js";
-import { createStoryMap } from "/js/utils/mapUtils.js";
-import { toSafeImageUrl, setStat, openSheet, closeSheet } from "/js/utils/uiUtils.js";
+import { fetchTimeTravelData, MAP_ENDPOINTS } from "../../services/mapService.js";
+import { createStoryMap } from "../utils/mapUtils.js";
+import { toSafeImageUrl, setStat, openSheet, closeSheet } from "../utils/uiUtils.js";
 
 // 거점 콘텐츠 ID 형식: start_번호 (번호순 표시)
 const STEP_ID = /^start_(\d+)$/;
