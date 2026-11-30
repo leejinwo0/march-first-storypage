@@ -147,8 +147,9 @@ ol {
     --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
 }
 
-.icon-expand {
-    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E");
+/* 되돌리기 화살표: 지도 보기 컨트롤 '처음 화면' 버튼 (mapUtils.js) */
+.icon-reset {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 2.64-6.36L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3C/svg%3E");
 }
 
 .icon-chevron-left {
@@ -216,7 +217,7 @@ ol {
     font-weight: 600;
 }
 
-/* 지도 보기 컨트롤: 전체 보기 + 확대/축소 (mapUtils.js addMapViewControl, 지도 틀 기준 우측 하단 배치, 섹션1은 s1-era.css에서 우측 상단) */
+/* 지도 보기 컨트롤: 처음 화면 + 확대/축소 (mapUtils.js addMapViewControl, 지도 틀 기준 우측 하단 배치, 섹션1은 s1-era.css에서 우측 상단) */
 .map-view-ctrl {
     position: absolute;
     right: var(--space-4);
@@ -299,15 +300,15 @@ ol {
 }
 
 /* ---------- 5. 지도 팝업 · 툴팁 ---------- */
-/* 공통 팝업 틀 (섹션2·4·5) */
+/* 공통 팝업 틀 (섹션1·2·4·5): 섹션1 상시 라벨(.era-tooltip)과 동일 스타일 (반투명 검정 상자 · 흰 글자 · 배경 흐림) */
 .story-popup .leaflet-popup-content-wrapper {
-    border: 1px solid rgba(var(--cream-rgb), 0.14);
-    border-radius: var(--radius-xl);
-    background: rgba(var(--umber-rgb), 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: var(--cream);
-    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(var(--white-rgb), 0.12);
+    border-radius: 10px;
+    background: rgba(var(--black-rgb), 0.78);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--white);
+    box-shadow: 0 6px 18px rgba(var(--black-rgb), 0.25);
 }
 
 .story-popup .leaflet-popup-content {
@@ -317,7 +318,8 @@ ol {
 }
 
 .story-popup .leaflet-popup-tip {
-    background: rgba(var(--umber-rgb), 0.94);
+    background: rgba(var(--black-rgb), 0.78);
+    box-shadow: none;
 }
 
 /* Leaflet 기본 링크 색상 재정의 → 빨간 테두리 버튼 색 유지 */
@@ -336,9 +338,10 @@ ol {
 }
 
 .popup-mini-title {
-    font-family: var(--font-serif);
-    font-size: var(--fs-md);
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
     white-space: nowrap;
 }
 
@@ -379,7 +382,7 @@ ol {
 }
 
 .popup-addr {
-    color: var(--muted);
+    color: rgba(var(--white-rgb), 0.65);
     font-size: var(--fs-xs);
 }
 
@@ -398,22 +401,26 @@ ol {
     overflow-y: auto;
 }
 
-/* 마커 호버 툴팁 (섹션4 장소명 · 섹션5 인물명 공용) */
+/* 마커 호버 툴팁 (섹션4 장소명 · 섹션5 인물명 공용): 섹션1 상시 라벨(.era-tooltip)과 동일 스타일 */
 .leaflet-tooltip.place-tooltip {
-    padding: 5px 10px;
-    border: 1px solid rgba(var(--cream-rgb), 0.14);
-    border-radius: var(--radius-md);
-    background: rgba(var(--umber-rgb), 0.94);
-    color: var(--cream);
+    padding: 6px 12px 7px;
+    border: 1px solid rgba(var(--white-rgb), 0.12);
+    border-radius: 10px;
+    background: rgba(var(--black-rgb), 0.78);
+    color: var(--white);
     font-family: var(--font-sans);
-    font-size: 12.5px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
     white-space: nowrap;
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 6px 18px rgba(var(--black-rgb), 0.25);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
 }
 
-.leaflet-tooltip-top.place-tooltip::before {
-    border-top-color: rgba(var(--umber-rgb), 0.94);
+/* 꼬리 색상: 상자 배경과 동일, .leaflet-tooltip 추가로 스마트서울맵 CSS 덮어쓰기 방지 */
+.leaflet-tooltip.leaflet-tooltip-top.place-tooltip::before {
+    border-top-color: rgba(var(--black-rgb), 0.78);
 }
 
 /* 분류 배지: 중요 지점(빨강) · 시위 장소(금색) */

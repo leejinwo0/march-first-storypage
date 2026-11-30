@@ -394,10 +394,11 @@
     transform: rotate(var(--rot));
 }
 
-/* 팝업 내용: 좌우 동일 여백(우측 X 버튼 영역) → 장소명 가운데 정렬 / width auto: Leaflet이 팝업 열 때 고정한 너비(px) 해제 → 웹폰트 로드 후 글자 폭 변화에도 가운데 유지 */
+/* 팝업 내용: 장소명 왼쪽 · 우측 원형 X 버튼 영역 확보 (X 세로 가운데 배치) / width auto: Leaflet이 팝업 열 때 고정한 너비(px) 해제 → 웹폰트 로드 후 글자 폭 변화에도 너비 유지 */
 #map-s2 .story-popup-mini .leaflet-popup-content {
     width: auto !important;
-    margin: 10px 32px;
+    margin: 7px 42px 7px 14px;
+    text-align: left;
 }
 
 /* 장소명: Leaflet 기본 p 여백(1.3em) 제거 → 팝업 높이 축소 */
@@ -405,18 +406,27 @@
     margin: 0;
 }
 
-/* 팝업 닫기 버튼 (우측 상단 X) */
+/* 팝업 닫기 버튼 (우측 X): 연한 원형 배경 안 X, 팝업 높이 기준 세로 가운데 */
 #map-s2 .story-popup a.leaflet-popup-close-button {
-    top: 6px;
+    top: 50%;
     right: 6px;
+    display: grid;
+    place-items: center;
     width: 24px;
     height: 24px;
-    color: var(--muted);
-    font: 20px/24px var(--font-sans);
+    margin-top: -12px;
+    border-radius: 50%;
+    background: rgba(var(--white-rgb), 0.12);
+    color: var(--white);
+    font: 14px/1 var(--font-sans);
+    transition:
+        background-color var(--dur-base) ease,
+        color var(--dur-base) ease;
 }
 
 #map-s2 .story-popup a.leaflet-popup-close-button:hover {
-    color: var(--cream);
+    background: rgba(var(--white-rgb), 0.24);
+    color: var(--white);
 }
 
 /* ---------- 이전/다음 스테퍼 ---------- */

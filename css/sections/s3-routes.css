@@ -1,4 +1,4 @@
-/* 03 함성의 궤적: 좌측 구분 탭·경로 카드 | 우측 평면 지도 + 유리 패널(정보·크게 보기·재생) / 모바일: 지도 상단 · 탭·카드 하단, 경로 정보 패널 · 크게 보기 버튼 · 보기 컨트롤(전체 보기 · 확대/축소) 숨김 */
+/* 03 함성의 궤적: 좌측 구분 탭·경로 카드 | 우측 평면 지도 + 유리 패널(정보·크게 보기·재생) / 모바일: 지도 상단 · 탭·카드 하단, 경로 정보 패널 · 크게 보기 버튼 · 보기 컨트롤(처음 화면 · 확대/축소) 숨김 */
 /* 지도 영역 높이: 화면 높이 기준 (상단 메뉴·여백 제외), 좌측 카드 목록만 내부 스크롤 */
 .routes {
     display: grid;
@@ -387,7 +387,7 @@
     font-weight: 500;
 }
 
-/* 크게 보기 버튼 (우측, 지도 전환 토글 아래) */
+/* 크게 보기 버튼 (우측, 지도 전환 토글 아래): 아이콘 + 글자 한 줄 (s3-routes.js renderExpandBtn) */
 .route-zoom {
     top: 76px;
     right: 16px;
@@ -398,13 +398,23 @@
 }
 
 .route-zoom button {
-    display: grid;
-    place-items: center;
-    width: 40px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     height: 40px;
+    padding: 0 14px 0 12px;
     color: #cfc7bb;
-    font-size: 18px;
-    transition: background-color var(--dur-base) ease;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+        background-color var(--dur-base) ease,
+        color var(--dur-base) ease;
+}
+
+.route-zoom-icon {
+    font-size: 16px;
+    line-height: 1;
 }
 
 .route-zoom button+button {
@@ -603,7 +613,7 @@
     }
 }
 
-/* 출발/도착 표시: 빨간 원형 점(18px, 중심 = 경로 시작·끝 좌표, 아이콘 14px 기준 음수 여백으로 중심 유지) + 점 왼쪽 위 빨간 사각 팝업(꼬리 오른쪽 아래) */
+/* 출발/도착 표시: 빨간 원형 점(18px, 중심 = 경로 시작·끝 좌표, 아이콘 14px 기준 음수 여백으로 중심 유지) + 점 아래 빨간 콜아웃 상자 · 세로 지시선 (기준 지점 라벨과 위아래 방향 분리 → 같은 위치 겹침 방지) */
 .route-point-dot {
     display: block;
     width: 18px;
@@ -613,37 +623,43 @@
     border-radius: 50%;
     background: #c8372b;
     box-shadow:
-        0 0 0 4px rgba(200, 55, 43, 0.3),
+        0 0 0 5px rgba(200, 55, 43, 0.28),
         0 2px 6px rgba(var(--black-rgb), 0.45);
 }
 
 .route-point-label {
     position: absolute;
-    right: calc(50% - 14px);
-    bottom: calc(100% + 10px);
-    padding: 5px 11px;
-    border-radius: 4px;
+    top: calc(100% + 20px);
+    left: 50%;
+    padding: 6px 12px 7px;
+    border: 1px solid rgba(var(--white-rgb), 0.14);
+    border-radius: 10px;
     background: #c8372b;
     color: var(--white);
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.35;
     white-space: nowrap;
-    box-shadow: 0 3px 10px rgba(var(--black-rgb), 0.4);
-    transform-origin: calc(100% - 14px) calc(100% + 10px);
+    box-shadow: 0 6px 18px rgba(var(--black-rgb), 0.25);
+    transform: translateX(-50%);
+    /* 역배율 기준점: 점 중심 (translateX(-50%) 적용 후 점 중심 = 상자 왼쪽 끝 기준 0 위치, 50% 지정 시 배율 ≠ 1에서 상자 · 지시선 가로 어긋남) */
+    transform-origin: 0 -27px;
 }
 
-/* 팝업 꼬리: 점 방향 아래 삼각형 */
-.route-point-label::after {
+/* 지시선: 상자 위쪽 가운데 → 점 아래쪽 가장자리 */
+.route-point-label::before {
     content: "";
     position: absolute;
-    top: 100%;
-    right: 8px;
-    border: 6px solid transparent;
-    border-top-color: #c8372b;
+    bottom: 100%;
+    left: 50%;
+    width: 4px;
+    height: 18px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: #c8372b;
 }
 
-/* 이동경로 기준 지점 (s3-routes.js LANDMARK_IDS): 파란 점(14px, 아이콘 10px 기준 음수 여백으로 중심 유지) + 점 오른쪽 위 흰 사각 팝업(꼬리 왼쪽 아래), .leaflet-container 추가로 Leaflet 기본 divIcon 배경·테두리 재정의 */
+/* 이동경로 기준 지점 (s3-routes.js LANDMARK_IDS): 파란 점(18px, 아이콘 10px 기준 음수 여백으로 중심 유지) + 점 위 콜아웃 상자 · 세로 지시선 (섹션1 상시 라벨 .era-tooltip과 동일 상자 스타일), .leaflet-container 추가로 Leaflet 기본 divIcon 배경·테두리 재정의 */
 .leaflet-container .route-landmark {
     border: none;
     background: none;
@@ -652,10 +668,10 @@
 
 .route-landmark-dot {
     display: block;
-    width: 14px;
-    height: 14px;
-    margin: -2px;
-    border: 2.5px solid var(--white);
+    width: 18px;
+    height: 18px;
+    margin: -4px;
+    border: 3px solid var(--white);
     border-radius: 50%;
     background: #2c4a8a;
     box-shadow: 0 1px 4px rgba(var(--black-rgb), 0.5);
@@ -663,29 +679,36 @@
 
 .route-landmark-label {
     position: absolute;
-    left: calc(50% - 14px);
-    bottom: calc(100% + 10px);
-    padding: 4px 10px;
-    border: 1px solid rgba(var(--ink-rgb), 0.18);
-    border-radius: 4px;
-    background: var(--white);
-    color: var(--ink);
+    bottom: calc(100% + 18px);
+    left: 50%;
+    padding: 6px 12px 7px;
+    border: 1px solid rgba(var(--white-rgb), 0.12);
+    border-radius: 10px;
+    background: rgba(var(--black-rgb), 0.78);
+    color: var(--white);
     font-size: 13px;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.35;
     white-space: nowrap;
-    box-shadow: 0 3px 10px rgba(var(--black-rgb), 0.35);
-    transform-origin: 14px calc(100% + 10px);
+    box-shadow: 0 6px 18px rgba(var(--black-rgb), 0.25);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transform: translateX(-50%);
+    /* 역배율 기준점: 점 중심 (translateX(-50%) 적용 후 점 중심 = 상자 왼쪽 끝 기준 0 위치, 50% 지정 시 배율 ≠ 1에서 상자 · 지시선 가로 어긋남) */
+    transform-origin: 0 calc(100% + 23px);
 }
 
-/* 팝업 꼬리: 점 방향 아래 삼각형 */
+/* 지시선: 상자 아래쪽 가운데 → 점 위쪽 가장자리 */
 .route-landmark-label::after {
     content: "";
     position: absolute;
     top: 100%;
-    left: 8px;
-    border: 6px solid transparent;
-    border-top-color: var(--white);
+    left: 50%;
+    width: 4px;
+    height: 14px;
+    margin-left: -2px;
+    border-radius: 2px;
+    background: rgba(var(--black-rgb), 0.78);
 }
 
 .route-runner-dot {
@@ -734,7 +757,7 @@
         display: none;
     }
 
-    /* 모바일: 보기 컨트롤(전체 보기 · 확대/축소) 숨김, 재생 바 우측 끝까지 확장 */
+    /* 모바일: 보기 컨트롤(처음 화면 · 확대/축소) 숨김, 재생 바 우측 끝까지 확장 */
     .routes-map .map-view-ctrl {
         display: none;
     }

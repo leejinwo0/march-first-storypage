@@ -2,7 +2,7 @@
    지도 공용 유틸 (섹션 1~5)
    1. 스마트서울맵 OpenAPI 스크립트 동적 로드
    2. 현재지도 / 옛지도 전환 컨트롤
-   3. 지도 보기 컨트롤 (우측 하단 '전체 보기' + 확대/축소, 섹션 1~5 공통)
+   3. 지도 보기 컨트롤 (우측 하단 '처음 화면' + 확대/축소, 섹션 1~5 공통)
    4. 스토리 지도 생성 (현재지도 + 옛지도 + 전환 컨트롤 + 보기 컨트롤)
       · 전환 버튼 이름: '현재지도' / '옛지도' 고정 (섹션 공통)
       · 옛지도 종류: historicalMap 옵션
@@ -101,9 +101,9 @@ function addMapToggleControl(map, baseMapLayer, secondaryMapLayer, secondaryLabe
 }
 
 /* =======================================================
-   3. 지도 보기 컨트롤 (우측 하단: '전체 보기' 버튼 + 확대/축소 버튼)
+   3. 지도 보기 컨트롤 (우측 하단: '처음 화면' 버튼 + 확대/축소 버튼)
    - 지도 틀(.map-frame)에 직접 배치 → 섹션3 지도 CSS 배율 영향 없음
-   - onHome: 전체 보기 클릭 시 실행 (섹션별 기본 화면 복귀)
+   - onHome: 처음 화면 클릭 시 실행 (섹션별 처음 지도 화면 복귀, 섹션3은 선택 경로 다시 맞춤)
    - onStep: 확대(1)/축소(-1) 실행 (미지정 시 Leaflet zoomIn/zoomOut)
    - 최대·최소 줌 도달 시 해당 버튼 비활성
 ======================================================= */
@@ -117,7 +117,7 @@ export function addMapViewControl(map, options = {}) {
 
     control.className = "map-view-ctrl";
     control.innerHTML = `
-        <button type="button" class="map-view-home" aria-label="전체 보기"><span class="icon icon-expand" aria-hidden="true"></span>전체 보기</button>
+        <button type="button" class="map-view-home" aria-label="처음 화면으로 돌아가기"><span class="icon icon-reset" aria-hidden="true"></span>처음 화면</button>
         <div class="map-view-zoom">
             <button type="button" data-step="1" aria-label="지도 확대">+</button>
             <button type="button" data-step="-1" aria-label="지도 축소">−</button>
@@ -149,10 +149,10 @@ export function addMapViewControl(map, options = {}) {
    - 스마트서울맵 한글 일반지도 + 옛지도(WMS) 전환 컨트롤 + 우측 하단 보기 컨트롤
    - historicalMap: 옛지도 종류 ("modernKorea" 기본 / "gyeongseong")
    - zoomOffset: 옛지도 전환 시 줌 축소 단계 (복귀 시 복원)
-   - onHome: 전체 보기 동작 (미지정 시 생성 위치·줌 복귀, 생성 후 setHomeView로 교체 가능)
+   - onHome: 처음 화면 동작 (미지정 시 생성 위치·줌 복귀, 생성 후 setHomeView로 교체 가능)
    - 확대/축소: 일반지도 기준 정수 줌 단계 이동 (스마트서울맵 좌표계 소수 줌 미지원 → 기본지도 미표시 방지)
    - 지도 컨테이너 크기 변경 시 invalidateSize 자동 호출
-   - 반환: map, zoomFor(현재 레이어 기준 줌 값 변환), setHomeView(전체 보기 동작 교체), viewControl(보기 컨트롤 요소)
+   - 반환: map, zoomFor(현재 레이어 기준 줌 값 변환), setHomeView(처음 화면 동작 교체), viewControl(보기 컨트롤 요소)
 ======================================================= */
 export function createStoryMap(containerId, options = {}) {
     const center = options.center || [37.5759, 126.985];
@@ -200,7 +200,7 @@ export function createStoryMap(containerId, options = {}) {
     // 현재 레이어 기준 줌 값 (옛지도 표시 중이면 보정값 차감)
     const zoomFor = (value) => (map.hasLayer(historicalLayer) ? value - zoomOffset : value);
 
-    // 전체 보기: 기본값 생성 위치·줌 복귀, 애니메이션 없이 이동 (스마트서울맵 기본지도 줌 애니메이션 중 타일 미표시 방지)
+    // 처음 화면: 기본값 생성 위치·줌 복귀, 애니메이션 없이 이동 (스마트서울맵 기본지도 줌 애니메이션 중 타일 미표시 방지)
     let homeView = options.onHome || (() => map.setView(center, zoomFor(zoom), { animate: false }));
     const setHomeView = (fn) => {
         homeView = fn;

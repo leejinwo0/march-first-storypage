@@ -4,10 +4,10 @@
 // 경로 카드 클릭 → 활성 경로 강조(빨간 점선 흐름) + 출발/도착 마커 + 경로 범위로 이동
 // 경로 7종 공통 배율: 경로별 맞춤 배율 최솟값 + 보정(PC ZOOM_UP / 모바일 ZOOM_UP_MOBILE), 기본지도는 정수 줌 표시 + 남는 배율은 지도 영역 CSS 확대·축소로 보정
 // 모바일(1024px 이하): 좌상단 경로 정보 패널 · 크게 보기 버튼 숨김
-// 우측 하단 보기 컨트롤: 전체 보기(현재 경로 다시 맞춤) + 확대/축소 (mapUtils.js)
+// 우측 하단 보기 컨트롤: 처음 화면(현재 경로 다시 맞춤) + 확대/축소 (mapUtils.js)
 // 활성 카드: 경유지 ㄹ자 타임라인(한 줄 3곳) + 경로 설명 · 자료출처(※) 펼침/접힘, 활성 카드 재클릭 시 접기/펼치기
 // 경로 재생: 경로선 좌표를 따라 표시점 이동, 진행률 막대·퍼센트 연동 (경유지별 좌표 미제공 → 진행률만 표시)
-// 크게 보기(PC): 지도 프레임(정보·재생 패널 포함)을 화면 전체 팝업으로 확대, 닫기 버튼·Esc·배경 클릭으로 복귀
+// 크게 보기(PC): 지도 프레임(정보·재생 패널 포함)을 화면 전체 팝업으로 확대, 닫기 버튼·Esc·배경 클릭으로 복귀, 버튼은 아이콘 + 글자(크게 보기 / 닫기) 표시
 // 지도 프레임 크기 변경 시 현재 경로 다시 맞춤 (모니터·창 크기와 관계없이 같은 화면 구성)
 // 이동경로 기준 지점 10곳: 중요 지점 · 시위 장소 중 콘텐츠 ID 지정 지점을 점 + 장소명 라벨로 상시 표시 (경로 선택과 무관, 장소명 · 좌표는 API 데이터 사용)
 import { fetchTimeTravelData, MAP_ENDPOINTS } from "/services/mapService.js";
@@ -470,7 +470,17 @@ export async function initRoutes() {
 
     let expanded = false;
 
-    // 전체 보기: 현재 경로 다시 맞춤
+    // 크게 보기 버튼 내용: 아이콘 + 글자 (팝업 상태: ✕ 닫기 / 기본 상태: ⤢ 크게 보기)
+    const renderExpandBtn = (on) => {
+        if (!expandBtn) return;
+
+        expandBtn.innerHTML = on ? '<span class="route-zoom-icon" aria-hidden="true">✕</span>닫기' : '<span class="route-zoom-icon" aria-hidden="true">⤢</span>크게 보기';
+        expandBtn.setAttribute("aria-label", on ? "크게 보기 닫기" : "지도 크게 보기");
+    };
+
+    renderExpandBtn(false);
+
+    // 처음 화면: 현재 경로 다시 맞춤
     setHomeView(() => {
         if (currentIndex >= 0) fitRoute(routes[currentIndex]);
     });
@@ -498,10 +508,7 @@ export async function initRoutes() {
         frame.classList.toggle("is-expanded", on);
         document.body.style.overflow = on ? "hidden" : "";
 
-        if (expandBtn) {
-            expandBtn.textContent = on ? "✕" : "⤢";
-            expandBtn.setAttribute("aria-label", on ? "크게 보기 닫기" : "지도 크게 보기");
-        }
+        renderExpandBtn(on);
 
         refitMap();
     }

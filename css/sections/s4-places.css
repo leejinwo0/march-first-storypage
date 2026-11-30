@@ -252,23 +252,31 @@
 }
 
 /* ---------- 지도 팝업 닫기 버튼 · 확대 상태 툴팁 ---------- */
-/* 팝업 내용: 우측 X 버튼 영역 확보 */
+/* 팝업 내용: 우측 상단 원형 X 버튼 영역 확보 */
 #map-s4 .story-popup .leaflet-popup-content {
-    margin-right: 38px;
+    margin-right: 44px;
 }
 
-/* 팝업 닫기 버튼 (우측 상단 X): 팝업만 닫기 */
+/* 팝업 닫기 버튼 (우측 상단 X): 팝업만 닫기, 섹션2 · 5 팝업과 동일 연한 원형 배경 안 X */
 #map-s4 .story-popup a.leaflet-popup-close-button {
-    top: 6px;
-    right: 6px;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
     width: 24px;
     height: 24px;
-    color: var(--muted);
-    font: 20px/24px var(--font-sans);
+    border-radius: 50%;
+    background: rgba(var(--white-rgb), 0.12);
+    color: var(--white);
+    font: 14px/1 var(--font-sans);
+    transition:
+        background-color var(--dur-base) ease,
+        color var(--dur-base) ease;
 }
 
 #map-s4 .story-popup a.leaflet-popup-close-button:hover {
-    color: var(--cream);
+    background: rgba(var(--white-rgb), 0.24);
+    color: var(--white);
 }
 
 /* 확대 상태(s4-places.js .is-zoomed): 호버 툴팁 숨김 → 팝업만 표시 */
